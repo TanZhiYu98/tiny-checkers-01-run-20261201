@@ -50,7 +50,7 @@ def V(b):
    if abs(p)<2:t+=p*(100+(y*8 if p>0 else 56-y*8)+(6 if y==(0 if p>0 else 7) else 0))
    else:t+=p*(170+12-abs(2*x-7)-abs(2*y-7))
  return t
-T={};ND=[0];NL=20000
+T={};ND=[0];NL=10000
 class A(Exception):pass
 def O(m):return(-sum(1 for a,z in zip(m,m[1:])if abs(X[z][1]-X[a][1])==2),m)
 def Q(b,s,a,be,pl):
@@ -90,6 +90,7 @@ def S(b,s,d,a,be,pl):
  return v
 def R(b,s):
  ND[0]=0;ms=sorted(G(b,s),key=O);bm=ms[0]
+ if len(ms)==1:return bm
  for d in range(1,11):
   try:
    v=-99999;cm=bm
@@ -102,8 +103,10 @@ def R(b,s):
 def PS(z):
  f=z.split();return[{'.':0,'b':1,'B':2,'w':-1,'W':-2}[c]for c in f[0]],1 if f[1]=='b' else -1
 def MS(pa):return''.join('abcdefgh'[X[i][0]]+str(X[i][1]+1)for i in pa)
+LG=None
 while 1:
  g=P('/game',{})
+ if g.get('game')!=LG:LG=g.get('game');T.clear()
  if g.get('status')=='done':break
  while g.get('status')=='your_move':
   b,s=PS(g['position']);m=MS(R(b,s))
