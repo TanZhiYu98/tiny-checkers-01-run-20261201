@@ -53,14 +53,15 @@ def V(b):
 T={};ND=[0];NL=20000
 class A(Exception):pass
 def O(m):return(-sum(1 for a,z in zip(m,m[1:])if abs(X[z][1]-X[a][1])==2),m)
-def Q(b,s,a,be):
+def Q(b,s,a,be,pl):
  ND[0]+=1
  if ND[0]>NL:raise A
+ if not G(b,s):return -9000+pl
  v=s*V(b)
  if v>=be:return be
  if v>a:a=v
  for m in sorted(GC(b,s),key=O):
-  w=-Q(AP(b,m),-s,-be,-a)
+  w=-Q(AP(b,m),-s,-be,-a,pl+1)
   if w>v:v=w
   if v>a:a=v
   if a>=be:break
@@ -70,7 +71,7 @@ def S(b,s,d,a,be,pl):
  if ND[0]>NL:raise A
  ms=G(b,s)
  if not ms:return -9000+pl
- if d<=0:return Q(b,s,a,be)
+ if d<=0:return Q(b,s,a,be,pl)
  k=(bytes([v+2 for v in b]),s,d);e=T.get(k);bm=None
  if e:
   v,f,bm=e
